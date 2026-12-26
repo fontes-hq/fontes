@@ -87,3 +87,25 @@ class Finding:
     verdict: Verdict
     message: str
     claim_index: int | None = None
+
+
+@dataclass(frozen=True)
+class ApprovedPost:
+    """An approved version of a post, ready for a publish pack."""
+
+    tenant_id: str
+    post_id: str
+    version: int
+    slug: str
+    title: str
+    body_markdown: str
+    approved_by: str
+    approved_at: datetime
+    # Extra frontmatter fields (for example a byline or a category).
+    fields: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class PublishResult:
+    location: str  # where the post landed, e.g. a file path or URL
+    revision: str  # e.g. a commit SHA or pull request URL

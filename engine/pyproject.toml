@@ -22,8 +22,11 @@ fontes = "fontes.cli:main"
 
 # Plugin registry. Third-party packages (for example a source pack in its
 # own repo) register under the same groups.
-[project.entry-points."fontes.packs"]
-example = "fontes.packs.example:ExamplePack"
+[project.entry-points."fontes.source_packs"]
+example = "fontes.sources.example:ExamplePack"
+
+[project.entry-points."fontes.publish_packs"]
+git = "fontes.publish.git:GitPublishPack"
 
 [project.entry-points."fontes.providers"]
 anthropic = "fontes.providers.anthropic:AnthropicProvider"

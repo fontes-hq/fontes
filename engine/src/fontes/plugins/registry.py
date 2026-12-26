@@ -7,15 +7,13 @@ from typing import Any
 
 GROUPS = {
     "providers": "fontes.providers",
-    "packs": "fontes.packs",
-    "checkers": "fontes.checkers",
-    "publishers": "fontes.publishers",
-    "notifiers": "fontes.notifiers",
+    "source_packs": "fontes.source_packs",
+    "publish_packs": "fontes.publish_packs",
 }
 
 
 def available(kind: str) -> list[str]:
-    """Names registered for a plugin kind, e.g. available("packs")."""
+    """Names registered for a plugin kind, e.g. available("source_packs")."""
     return sorted(ep.name for ep in entry_points(group=GROUPS[kind]))
 
 

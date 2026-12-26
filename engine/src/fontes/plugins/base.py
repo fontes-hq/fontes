@@ -1,10 +1,17 @@
-"""Interfaces every plugin implements. Keep these small and stable."""
+"""Public plugin interfaces. Keep these small and stable."""
 
 from __future__ import annotations
 
 from typing import Any, Protocol, runtime_checkable
 
-from fontes.models import Citation, Draft, Finding, Resolution, SourceDocument, SourceRef
+from fontes.models import (
+    ApprovedPost,
+    Citation,
+    PublishResult,
+    Resolution,
+    SourceDocument,
+    SourceRef,
+)
 
 
 @runtime_checkable
@@ -40,27 +47,9 @@ class SourcePack(Protocol):
 
 
 @runtime_checkable
-class Checker(Protocol):
-    """One verification layer run against a draft."""
+class PublishPack(Protocol):
+    """Delivers an approved post to a tenant's site. `config` is the tenant's settings."""
 
     name: str
 
-    def check(self, draft: Draft, sources: list[SourceDocument]) -> list[Finding]: ...
-
-
-@runtime_checkable
-class Publisher(Protocol):
-    """Delivers an approved post to a tenant's site."""
-
-    name: str
-
-    def publish(self, draft: Draft, config: dict[str, Any]) -> str: ...
-
-
-@runtime_checkable
-class Notifier(Protocol):
-    """Sends digests and notices to a tenant's users."""
-
-    name: str
-
-    def send(self, to: list[str], subject: str, body: str) -> None: ...
+    def publish(self, post: ApprovedPost, config: dict[str, Any]) -> PublishResult: ...
