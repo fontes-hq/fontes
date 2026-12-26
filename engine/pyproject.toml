@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fontes"
+version = "0.0.1"
+description = "Source-grounded, verified, attorney-approved legal blog posts."
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = [
+  "boto3>=1.35",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+fontes = "fontes.cli:main"
+
+# Plugin registry. Third-party packages (for example a jurisdiction pack in its
+# own repo) register under the same groups.
+[project.entry-points."fontes.packs"]
+example = "fontes.packs.example:ExamplePack"
+
+[project.entry-points."fontes.providers"]
+anthropic = "fontes.providers.anthropic:AnthropicProvider"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fontes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
