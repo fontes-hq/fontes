@@ -1,0 +1,13 @@
+prefix      = "example"
+environment = "prod"
+region      = "us-east-1"
+
+# Optional
+# engine_image_tag    = "latest"
+# engine_cpu          = 512
+# engine_memory       = 1024
+# engine_architecture = "ARM64"
+# log_retention_days  = 30
+# tags = {
+#   Owner = "platform-team"
+# }

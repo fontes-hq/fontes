@@ -1,0 +1,6 @@
+prefix = "example"
+region = "us-east-1"
+
+# tags = {
+#   Owner = "platform-team"
+# }
