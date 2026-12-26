@@ -1,1 +1,1 @@
-"""Built-in jurisdiction packs. Real jurisdictions live in their own packages."""
+"""Built-in source packs. Real packs live in their own packages."""

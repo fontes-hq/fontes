@@ -2,17 +2,19 @@
 
 *Plain-language posts, straight from the sources.*
 
-Fontes is an open-source, self-hostable, multi-tenant engine that drafts short legal blog posts grounded only in primary sources (court opinions, statutes, regulations), verifies every citation and claim before a person sees it, and publishes only what an attorney approves.
+Fontes is an open-source, self-hostable, multi-tenant engine that drafts short posts grounded only in primary sources, verifies every citation and claim before a person sees it, and publishes only what an expert reviewer approves.
+
+It is built for fields where accuracy is not optional. Domain knowledge (where sources live, how citations work, how to verify them) comes from pluggable source packs.
 
 > Status: early design. Not ready for use.
 
 ## How it works
 
-1. **Pitch:** new opinions and law changes become one-line topic pitches.
-2. **Draft:** posts are written only from fetched sources; every legal claim is tagged to its source passage.
+1. **Pitch:** new or changed sources become one-line topic pitches.
+2. **Draft:** posts are written only from fetched sources; every factual claim is tagged to its source passage.
 3. **Verify:** code checks (citations resolve, quotes match, names appear in sources) plus an independent model check of each claim. Drafts that fail are held back automatically.
-4. **Approve:** attorneys get a weekly digest: Approve, Fix, or Reject. Fix comments trigger targeted revisions that are re-verified.
-5. **Publish:** only approved versions are published to the firm's site.
+4. **Approve:** reviewers get a weekly digest: Approve, Fix, or Reject. Fix comments trigger targeted revisions that are re-verified.
+5. **Publish:** only approved versions are published to the tenant's site.
 
 ## Architecture (planned)
 

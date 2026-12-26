@@ -24,10 +24,10 @@ class ModelProvider(Protocol):
 
 
 @runtime_checkable
-class JurisdictionPack(Protocol):
-    """Sources and citation rules for one jurisdiction."""
+class SourcePack(Protocol):
+    """Where a domain's sources live and how its citations are found and verified."""
 
-    code: str  # e.g. "us-xx"
+    code: str  # e.g. "my-pack"
     name: str
 
     def find_sources(self, query: str) -> list[SourceRef]: ...

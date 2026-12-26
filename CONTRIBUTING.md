@@ -13,4 +13,4 @@ The CLA lets the project maintainers license your contribution under the AGPL-3.
 ## Guidelines
 
 - Never commit client data, tenant configuration, secrets or credentials.
-- Firm-specific details belong in tenant configuration, not in code.
+- Tenant-specific details belong in tenant configuration, not in code.

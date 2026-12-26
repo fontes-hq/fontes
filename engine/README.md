@@ -13,7 +13,7 @@ src/fontes/
   pipeline/       intake, draft, check, revise, publish steps
   store/          DynamoDB (tenant-scoped keys) and S3 artifacts
   providers/      model providers (Anthropic first)
-  packs/example/  minimal jurisdiction pack for docs and tests
+  packs/example/  minimal source pack for docs and tests
 ```
 
 ## Plugins
@@ -23,16 +23,16 @@ Pluggable parts are discovered through Python entry points:
 | Group | Interface | Built in |
 |---|---|---|
 | `fontes.providers` | `ModelProvider` | `anthropic` |
-| `fontes.packs` | `JurisdictionPack` | `example` |
+| `fontes.packs` | `SourcePack` | `example` |
 | `fontes.checkers` | `Checker` | |
 | `fontes.publishers` | `Publisher` | |
 | `fontes.notifiers` | `Notifier` | |
 
-A jurisdiction pack in its own package registers like this:
+A source pack in its own package registers like this:
 
 ```toml
 [project.entry-points."fontes.packs"]
-us-xx = "fontes_pack_xx:Pack"
+my-pack = "fontes_pack_mine:Pack"
 ```
 
 ## Development

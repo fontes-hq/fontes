@@ -1,4 +1,4 @@
-from fontes.plugins import JurisdictionPack, ModelProvider, available, load
+from fontes.plugins import ModelProvider, SourcePack, available, load
 
 
 def test_example_pack_is_registered():
@@ -7,7 +7,7 @@ def test_example_pack_is_registered():
 
 def test_example_pack_meets_interface():
     pack = load("packs", "example")
-    assert isinstance(pack, JurisdictionPack)
+    assert isinstance(pack, SourcePack)
 
 
 def test_example_pack_resolves_citations():

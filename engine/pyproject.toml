@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "fontes"
 version = "0.0.1"
-description = "Source-grounded, verified, attorney-approved legal blog posts."
+description = "Source-grounded, verified, reviewer-approved posts."
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.12"
@@ -20,7 +20,7 @@ dev = ["pytest>=8", "ruff>=0.6"]
 [project.scripts]
 fontes = "fontes.cli:main"
 
-# Plugin registry. Third-party packages (for example a jurisdiction pack in its
+# Plugin registry. Third-party packages (for example a source pack in its
 # own repo) register under the same groups.
 [project.entry-points."fontes.packs"]
 example = "fontes.packs.example:ExamplePack"

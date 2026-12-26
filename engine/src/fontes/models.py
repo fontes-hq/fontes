@@ -3,14 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import datetime
 from enum import StrEnum
-
-
-class SourceKind(StrEnum):
-    OPINION = "opinion"
-    STATUTE = "statute"
-    REGULATION = "regulation"
+from typing import Any
 
 
 class Verdict(StrEnum):
@@ -33,10 +28,10 @@ class PostState(StrEnum):
 
 @dataclass(frozen=True)
 class SourceRef:
-    """A pointer to a source a pack can fetch."""
+    """A pointer to a source a pack can fetch. `kind` is defined by the pack."""
 
     pack: str
-    kind: SourceKind
+    kind: str
     id: str
 
 
@@ -48,11 +43,8 @@ class SourceDocument:
     text: str
     fetched_at: datetime
     paragraphs: list[str] = field(default_factory=list)
-    court: str | None = None
-    case_number: str | None = None
-    decided: date | None = None
-    published: bool | None = None
-    reporter_cite: str | None = None
+    # Pack-specific fields (for example an issuing body or a publication date).
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -60,7 +52,7 @@ class Citation:
     """A citation found in text, before resolution."""
 
     raw: str
-    kind: SourceKind
+    kind: str
     span: tuple[int, int]
 
 
